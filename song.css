@@ -1,0 +1,43 @@
+/* song.css: the song's page (code/publ/view/song-page.js). Tokens and buttons come from hasade.css. */
+body[data-sec=song] .phead{padding-bottom:8px;margin-bottom:0;text-align:center}
+body[data-sec=song] .phead h1,body[data-sec=song] .phead .lead{margin-inline:auto}
+.sp-p{position:sticky;top:calc(var(--bar) + 6px);transition:top .25s;z-index:5;display:flex;align-items:center;gap:20px;width:min(100%,720px);margin:24px auto 0;padding:14px 18px}
+.sp-p .zb{gap:10px;min-height:56px;min-width:210px;padding:0 24px 2px;font-size:var(--f4);flex:none}.sp-p .zb svg{width:22px;height:22px;fill:currentColor}
+.sp-p .ps,.sp-p .on .pl{display:none}.sp-p .on .ps{display:inline}
+/* the bar itself is the home page's (.sg-m in hasade-home.css) */
+.sp-p .sg-m{flex:1;width:auto;min-width:0;margin:0}
+/* the bar gets lower once the page is scrolled */
+body:has(.top.small) .sp-p{top:82px}@media (min-width:1101px){body:has(.top.small) .sp-p{top:74px}}
+#spE{text-align:center}
+.sp-w{width:fit-content;max-width:100%;margin:36px auto 72px;text-align:center}
+.sp-w p{max-width:none;margin:0 0 34px;font-size:var(--f3);line-height:1.75}
+.sp-w .sp-d{font-size:var(--f5);margin-bottom:20px}
+.sp-w .ch{font-weight:600;color:var(--blue-d)}
+@media (max-width:560px){.sp-p{flex-wrap:wrap;gap:6px 14px;padding:12px 14px}.sp-p .zb,.sp-p .sg-m{width:100%;flex:none}}
+/* the song's field, as on the home page: the whole width of the screen, under the title and the player */
+#spC{display:block;width:calc(100*var(--vw));height:calc(max(100*var(--vw),900px)*.2715);margin:10px calc(50% - calc(50*var(--vw))) 0}
+.sp-w{margin-top:calc(-1*var(--vw))}
+/* the words in two columns (right one first), a verse is never cut; one column on a phone */
+@media (min-width:760px){.sp-w{width:min(100%,1080px);column-count:2;column-gap:clamp(32px,calc(5*var(--vw)),96px);column-rule:2px solid #C98A2259}.sp-w .sp-d,.sp-w .empty{column-span:all}.sp-w p{break-inside:avoid}.sp-w p:last-child{margin-bottom:0}}
+/* the clouds over the field: from the title down to the hills */
+.sp-f{position:relative}.sp-f #spK{left:calc(50% - calc(50*var(--vw)));width:calc(100*var(--vw));top:auto;bottom:calc(max(100*var(--vw),900px)*.19);height:clamp(440px,calc(44*var(--vw)),760px)}
+body[data-sec=song] main{position:relative;isolation:isolate}
+/* the words in time with the song, in the full text: the line being sung is dark, its word stands on a honey wash, the rest wait quietly */
+.sp-w i,.kr i{font-style:normal;border-radius:.35em;padding:.06em .16em;margin:0 -.16em;transition:background-color .18s,color .25s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sp-w .ln{transition:color .35s}.sp-w .go{cursor:pointer}
+.sp-w.run .ln{color:#66717D}.sp-w.run .now{color:var(--ink)}.sp-w.run .now .was{color:var(--blue-d)}.sp-w.run .now .on{color:var(--ink);background:#F6D58E}
+
+@media (prefers-reduced-motion:reduce){.sp-w i,.sp-w .ln{transition:none}}
+/* under the player: only the line being sung, as in the full text; closed until the singing starts */
+.kr{display:grid;grid-template-rows:0fr;width:100%;height:0;overflow:hidden;text-align:center;transition:height .35s ease,margin .35s ease}
+.kr.on{height:calc(var(--f3)*1.7)}
+.kr p,.z-song .sg-t .kr p{max-width:none;margin:0;font-size:var(--f3);line-height:1.7;font-weight:400;color:var(--ink);white-space:nowrap;animation:kr .4s ease both}
+.kr .ch,.z-song .sg-t .kr .ch{font-weight:600}
+.kr i.was{color:var(--blue-d)}.kr i.on{color:var(--ink);background:#F6D58E}
+@keyframes kr{from{opacity:0;transform:translateY(.5em)}}
+.sp-p{flex-wrap:wrap;row-gap:0}.sp-p .kr.on{margin-top:10px}
+.z-song .kr{position:relative;z-index:2}.z-song .kr.on{margin:44px 0 -30px}
+@media (max-width:560px){.kr p,.z-song .sg-t .kr p{font-size:clamp(18px,calc(5.4*var(--vw)),24px);white-space:normal;text-wrap:balance;line-height:1.55}.kr.on{height:calc(clamp(18px,calc(5.4*var(--vw)),24px)*1.55)}}
+@media (prefers-reduced-motion:reduce){.kr{transition:none}.kr p{animation:none!important}}
+@media (max-width:360px){.sp-p .kr p{font-size:17px;letter-spacing:-.01em}.sp-p .kr i{padding-inline:.1em;margin-inline:-.1em}}
+@media (max-width:335px){.sp-p .kr p{font-size:15.5px}}

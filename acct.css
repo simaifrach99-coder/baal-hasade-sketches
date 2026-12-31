@@ -1,0 +1,311 @@
+/* acct.css: the personal area (code/acct/). Tokens and buttons come from hasade.css. */
+.top-me{display:flex;align-items:center;gap:8px;min-height:48px;font-size:var(--f4);font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;flex:none}
+.top-me svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.top-me{padding:0 4px;background:linear-gradient(var(--blue),var(--blue)) no-repeat 100% 78%/0 2px;transition:background-size .22s}.top-me[aria-current]{background-size:100% 2px}
+@media (max-width:1240px){.top-me span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.top-me{width:48px;justify-content:center}}
+/* a phone has no room for a fifth item in the bar: there it opens the menu, as its first and biggest button */
+@media (max-width:519px){.top .top-me{display:none}}
+.me-go{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-inline-end:auto;padding:0 20px 0 24px;border-radius:var(--rb);background:var(--blue);color:var(--bg);font:700 var(--f4)/1 var(--head);text-decoration:none}
+.me-go svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+.me-m{display:inline-flex;align-items:center;gap:6px;width:fit-content;margin-top:8px;padding:3px 12px;border-radius:8px;background:var(--sun);color:var(--ink);font-size:var(--f5);font-weight:600;line-height:1.5}
+.me-m.ok{background:var(--sky)}
+.me-m svg,.me-t svg,.me-w svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.me-b{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0 0 14px}
+.me-t{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 4px;border:0;background:none;color:var(--ink);font:600 var(--f4)/1.2 var(--sans);cursor:pointer}
+.me-t i{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--blue);border-radius:8px;background:var(--card)}
+.me-t[aria-pressed=true] i{background:var(--blue);color:#fff}
+
+.me-f{display:grid;padding:clamp(22px,calc(2.6*var(--vw)),36px)}
+.me-sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin-bottom:10px;border-radius:var(--rb);background:var(--sky)}
+.me-sw button{min-height:50px;border:0;border-radius:10px;background:none;color:var(--ink);font:700 var(--f4)/1 var(--head);cursor:pointer}
+.me-sw button[aria-pressed=true]{background:var(--card);box-shadow:var(--shadow)}
+.me-f label,.me-ac label{margin:14px 0 6px;font-weight:600;font-size:var(--f4)}
+.me-f input,.me-ac input{width:100%;min-width:0;min-height:54px;padding:0 16px;border:1.5px solid var(--blue);border-radius:var(--rb);background:var(--paper);color:var(--ink);font:inherit}
+.me-p{position:relative}.me-p input{padding-left:92px}
+.me-p button{position:absolute;left:4px;top:4px;min-height:46px;min-width:80px;border:0;border-radius:10px;background:none;color:var(--blue-d);font:600 var(--f5)/1 var(--sans);cursor:pointer}
+.me-f input[aria-invalid=true]{border-color:#9A2B1E;box-shadow:0 0 0 1.5px #9A2B1E}
+.me-h{margin:8px 0 0;font-size:var(--f5);line-height:1.5}
+.me-e{margin:10px 0 0;font-size:var(--f5);font-weight:600;color:#9A2B1E}.me-e:empty{display:none}
+.me-f .zb{margin-top:20px}.me-f .zb:disabled{opacity:.6}
+
+.me-ml{width:fit-content}
+.me-sum{padding:clamp(22px,calc(2.6*var(--vw)),36px);margin-top:28px}
+.me-sum p{margin:0 0 16px;font-size:var(--f4)}.me-sum b{font:700 var(--f2)/1 var(--sans);color:var(--blue)}.me-sum .me-0{margin:20px 0;font-size:var(--f4)}
+.me-bar{height:12px;border-radius:9px;background:var(--sky);overflow:hidden}.me-bar i{display:block;height:100%;border-radius:9px;background:var(--blue)}
+.me-se{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.me-se li{padding:24px}.me-se h3{margin:0 0 4px;font:700 var(--f3)/1.25 var(--head)}.me-se p{margin:0 0 10px;font-size:var(--f5)}.me-se .me-nx{margin:14px 0 0;font-size:var(--f4);line-height:1.45}
+.me-ac{margin-top:16px}.me-ac details{margin-top:18px}.me-ac summary{width:fit-content;padding:10px 0;font-size:var(--f5);cursor:pointer}
+.me-ac form{display:grid;max-width:420px;justify-items:start}.me-ac form .btn{margin-top:16px}
+body:is([data-sec=me],[data-sec=kabbalah]) .phead{min-height:0;padding-bottom:8px;margin-bottom:0}
+
+/* before signing in: everything on one middle line. The form is the door, in front of the hills; under it, what is inside */
+.me-ac h2{margin:0 0 16px}
+body:is([data-sec=me],[data-sec=kabbalah]) .phead{display:block;text-align:center;padding-bottom:0}
+body:is([data-sec=me],[data-sec=kabbalah]) .phead h1{margin-inline:auto;font-size:clamp(46px,calc(6*var(--vw)),104px);line-height:1}
+body:is([data-sec=me],[data-sec=kabbalah]) .phead .lead{margin:14px auto 0}
+.me-door{position:relative;isolation:isolate;padding:32px 0 clamp(56px,calc(5*var(--vw)),88px)}
+.me-door input{text-align:right}
+.me-door .me-f .zb{width:100%}.me-door .me-f>.me-h:last-child{text-align:center}
+/* one wide card on the middle line: what is inside on the reading side, the form beside it, both seen at once */
+.me-box{display:grid;grid-template-columns:1fr 1fr;width:min(100%,1080px);margin:auto;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow-up);overflow:hidden}
+.me-box .me-f{height:100%;align-content:center;border-radius:0;background:none;box-shadow:none}
+.me-w{display:grid;align-content:center;padding:clamp(24px,calc(3*var(--vw)),48px);background:var(--sky)}
+.me-w h2{margin:0 0 clamp(18px,calc(1.8*var(--vw)),30px);font:700 var(--f2)/1.1 var(--head)}
+.me-w ul{list-style:none;margin:0;padding:0;display:grid}
+.me-w li{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:20px;padding:20px 0;font-size:var(--f4);font-weight:500;line-height:1.35;text-wrap:balance}
+.me-w li+li{border-top:1.5px solid var(--sky-l)}
+.me-w li .hz-ic{width:62px;height:62px;color:var(--blue)}
+.me-fr{max-width:none;margin:28px 0 0;font-size:var(--f4);text-align:center}
+/* phone: the three icons are a short row above the form, so they are seen first */
+@media (max-width:760px){.me-door{padding-top:20px}.me-box{grid-template-columns:minmax(0,1fr)}
+ .me-w{padding:20px 8px 18px}.me-w h2{margin:0 0 14px;font-size:var(--f3);text-align:center}
+ .me-w ul{grid-template-columns:1fr 1.12fr 1fr}.me-w li{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:8px;padding:0 7px;font-size:var(--f5);line-height:1.3;text-align:center}
+ .me-w li+li{border-top:0;border-inline-start:1.5px solid var(--sky-l)}.me-w li .hz-ic{width:42px;height:42px}}
+.me-in p,body:is([data-sec=me],[data-sec=kabbalah]) .phead .lead{text-wrap:balance}
+/* after signing in: the same middle line. The number is the big thing on the page */
+body[data-sec=me] .me-ml{width:auto;text-align:center;overflow-wrap:anywhere}
+.me-sum{text-align:center}.me-sum p{max-width:none}.me-sum b{display:block;margin-bottom:8px;font:700 clamp(84px,calc(8*var(--vw)),132px)/.95 var(--head)}
+.me-sum .me-bar{max-width:760px;margin-inline:auto}
+body[data-sec=me] h2.sec{display:block;text-align:center}
+.me-ac{display:grid;justify-items:center;text-align:center}.me-ac summary{margin-inline:auto}.me-ac form{justify-items:center;margin-inline:auto}.me-ac label{justify-self:start}
+.me-sum b{font-family:var(--sans);letter-spacing:-.03em}.me-sum p{text-wrap:balance}
+.me-ac{margin-top:clamp(56px,calc(5*var(--vw)),88px)}.me-ac h2.sec{margin-top:0}
+/* the sign-in page is exactly one screen: the evening field is painted behind the card, down to the bottom edge */
+body[data-sec=me] .foot-art{margin-top:0}
+body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) .foot-art{display:none}
+body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) main{display:flex;flex-direction:column;position:relative;isolation:isolate;min-height:calc(100*var(--svh) - var(--bar))}
+body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) main::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - calc(50*var(--vw)));background:linear-gradient(#1F437700 calc(100% - 110px),#1F4377),url(art/w-sunset.webp) 50% 100%/max(100%,900px) auto no-repeat}
+body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) .foot{margin-top:0}
+.me-in{flex:1;display:grid}.me-door{display:grid;align-content:center;padding:22px 0 clamp(40px,calc(3.4*var(--vw)),64px)}
+.me-door .me-box{width:min(100%,1080px)}
+.me-fr{max-width:none;margin:16px 0 0;padding-top:18px;border-top:1.5px solid var(--sky-l);font-size:var(--f4);text-align:start}
+@media (max-width:760px){.me-door{padding:10px 0 110px}.me-fr{margin:12px 8px 0;padding-top:10px;font-size:var(--f5);text-align:center}
+ body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) .phead{padding-top:8px}body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) .phead h1{font-size:var(--f2)}body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) .phead .lead{margin-top:6px;font-size:var(--f5)}
+ .me-door .me-f{padding:16px 20px 18px}.me-door .me-sw{margin-bottom:2px}.me-door .me-sw button{min-height:46px}.me-door .me-f label{margin:10px 0 4px}.me-door .me-f .zb{margin-top:14px;min-height:58px}.me-door .me-h{font-size:var(--f5);margin-top:6px}}
+@media (min-width:761px) and (max-height:700px){body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) .phead h1{font-size:var(--f2)}.me-door{padding-top:14px}.me-w li{padding:12px 0}.me-door .me-f{padding-block:20px}.me-door .me-f label{margin-top:8px}}
+/* nothing moves on this page, so it has no pause button */
+body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) .stp{display:none}
+.me-door{align-content:start}@media (min-width:761px) and (min-height:900px){.me-door{padding-top:clamp(40px,calc(5*var(--svh)),76px)}}
+@media (max-width:760px){body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) .crumbs{display:none}
+ .me-door .me-f input{min-height:48px}.me-door .me-p button{min-height:40px}.me-w{padding:14px 8px 12px}.me-w h2{margin-bottom:10px;font-size:var(--f3)}.me-w li .hz-ic{width:38px;height:38px}.me-w li{gap:4px;font-size:var(--f5);line-height:1.25}.me-fr{margin-top:10px;padding-top:8px}.me-door .me-f{padding-top:12px}.me-door .me-f label{margin-top:8px}.me-door .me-f .zb{margin-top:10px;min-height:54px}}
+
+/* signed in: the same level as the lessons page: its painting in the head, the deep series cards, the watercolour topic cards */
+body[data-sec=me] .phead.has-art{display:flex;text-align:start;padding-block:28px;min-height:calc(var(--aw)*var(--ar) + 48px)}
+body[data-sec=me] .phead.has-art .me-ml{margin:0;text-align:start}
+.me-top{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;margin-top:40px}
+.me-now{position:relative;display:flex;flex-direction:column;gap:16px;min-height:300px;padding:clamp(24px,calc(2.8*var(--vw)),40px);border-radius:var(--r);background:var(--lea) center/cover;color:#FFF6E2;box-shadow:var(--shadow-up)}
+.me-now h2{margin:0;font:600 var(--f4)/1.3 var(--sans);color:#F3CF82}
+.me-nt{margin:0;max-width:22em;font:700 var(--f2)/1.1 var(--head);text-wrap:balance}.me-now a:not(.zb){color:inherit;text-decoration:none}
+.me-now .wv{margin-top:auto;width:min(100%,420px);height:46px;fill:#FFF6E285}.me-now .serc-b b{font-size:var(--f3)}.me-now .zb{align-self:start}
+.me-now .ear,.me-srs .ear{flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:#FFFDF8;color:var(--ink);cursor:pointer;transition:background .2s,transform .2s}
+.me-now .ear{width:84px;height:84px}.me-now .ear svg{width:38px;height:38px;fill:currentColor}.me-srs .ear{position:relative;z-index:1}
+@media (hover:hover){.me-now .ear:hover,.me-srs .ear:hover{background:#F3CF82;transform:scale(1.06)}}
+.me-now :focus-visible,.me-srs :focus-visible{outline-color:#F3CF82}
+.me-top .me-sum{display:flex;flex-direction:column;justify-content:center;margin:0}.me-sum .me-bar{width:100%}.me-sum p{font-size:var(--f4)}
+body[data-sec=me] .me-md{margin-top:26px}
+body[data-sec=me] h2.sec{text-align:start}body[data-sec=me] .me-ac h2.sec{text-align:center}
+.me-srs{list-style:none;padding:0;margin-top:0}.me-srs a{color:inherit;text-decoration:none}.me-srs .serc-t a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.me-srs .me-nx{position:relative;z-index:1}.me-srs .me-bar{order:1;flex:none;height:8px;background:#FFFFFF38}.me-srs .me-bar i{background:#F3CF82}body[data-sec=me] main .me-srs .serc:has(.me-bar){gap:11px;padding-bottom:14px}.serc .ear.dn svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.me-mr{display:flex;justify-content:center;margin-top:28px}.tcard .me-bar{display:block;height:10px;margin-top:8px}body[data-sec=me] .tcard .tb{padding-bottom:12px}body[data-sec=me] .tcard .tb .ex{margin-bottom:8px}
+.me-ac{padding-bottom:var(--g)}
+@media (max-width:900px){.me-top{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:24px}.me-now{min-height:0}body[data-sec=me] .phead.has-art{padding:8px 0 0;min-height:0}.me-now .ear{width:72px;height:72px}}
+body[data-sec=me] .phead.has-art .me-ml{align-self:flex-start}
+@media (max-width:900px){.me-door .me-p button{min-height:44px}}
+/* the sign-in page stays one screen high: its side title keeps to one line */
+@media (min-width:761px){.me-w h2{font-size:clamp(28px,calc(2.6*var(--vw)),42px);text-wrap:balance}body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) .phead h1{font-size:clamp(46px,min(calc(6*var(--vw)),calc(10*var(--svh))),104px)}}
+@media (max-width:760px){body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in){--f5:16px;--f4:18px;--f3:23px;--f2:34px}}
+@media (min-width:761px) and (max-height:760px){.me-door{padding:8px 0 28px}body:is([data-sec=me],[data-sec=kabbalah]):has(.me-in) .phead .lead{margin-top:6px}.me-w li{padding:12px 0}.me-door .me-f{padding-block:18px}.me-door .me-f label{margin-top:8px}.me-fr{margin-top:8px;padding-top:12px}}
+@media (min-width:761px) and (min-height:761px) and (max-height:800px){.me-door{padding-top:14px}}
+/* only in the demonstration for the client (me-demo.js) */
+.me-demo{max-width:46ch;margin:12px 0 0;font-size:var(--f5);line-height:1.5}#mdR{margin-inline-start:12px}
+@media (max-width:560px){#mdR{margin:12px 0 0}}
+/* the first row, calmer: the name of the shiur is a title inside a card, not a page title, and the number goes with it */
+.me-now{min-height:0}.me-nt{max-width:26em;font-size:clamp(26px,calc(2.3*var(--vw)),36px);line-height:1.2}
+.me-now .serc-b b{font-size:var(--f4)}.me-now .ear{width:64px;height:64px}.me-now .ear svg{width:28px;height:28px}
+.me-top .me-sum b{font-size:clamp(56px,calc(4.6*var(--vw)),76px)}
+/* the demonstration's sign-up: the real form, not to be filled in */
+.me-f input:disabled{opacity:1;background:var(--bg);border-color:var(--sky-l);cursor:default}
+.me-now .serc-b>span{text-wrap:balance}
+/* Title levels, one value per level, each about half of the one above (the skill, digest 11: 120/60/30/18): page title t1, area title t2, card title f3, lead line t4, text f4. Loaded after hasade.css. */
+:root{--t1:clamp(46px,calc(6.5*var(--vw)),132px);--t2:clamp(32px,calc(3.25*var(--vw)),66px);--t1l:clamp(32px,calc(3.55*var(--vw)),68px);--t4:clamp(21px,calc(1.7*var(--vw)),30px)}
+body[data-sec][data-sec]:not(:has(.me-in)) .phead.phead h1{font-size:var(--t1);line-height:.96;letter-spacing:-.025em;text-wrap:balance;margin-bottom:14px}
+/* titles that are a whole sentence (a lesson name, search words) */
+body[data-sec=shiur][data-sec]:not(:has(.me-in)) .phead.phead h1,body[data-sec]:not(:has(.me-in)) .phead.phead h1.sh1{font-size:var(--t1l);line-height:1.08;letter-spacing:-.01em}
+body[data-sec][data-sec]:not(:has(.me-in)) .phead.phead .lead{font-size:var(--t4);line-height:1.4;text-wrap:pretty}
+body[data-sec]:not([data-sec=home]) h2.sec,.results h3.grp.grp,.bkp-t.bkp-t h2{font-size:var(--t2);line-height:1.1;letter-spacing:-.01em}
+.store.store h3,.contact-card.contact-card h3,.upd.upd h3{font-size:var(--t4);line-height:1.3}
+body[data-sec=home] .z-week h2,body[data-sec=home] .z h2.md{font-size:clamp(42px,calc(5.4*var(--vw)),84px)}
+@media (min-width:901px){
+ body:is([data-sec=shiurim],[data-sec=me])[data-sec] .phead.phead h1{margin:0 0 6px}body:is([data-sec=shiurim],[data-sec=me]) .phead.phead .stats{margin-top:8px;row-gap:0}body:is([data-sec=shiurim],[data-sec=me]) .phead.phead .search,body:is([data-sec=shiurim],[data-sec=me]) .phead.phead form{margin-top:12px;margin-bottom:0}}
+/* Spacing of the inner pages: the same four steps as the home page (the skill, craft 11, branding 3).
+   --sec between areas > --hg title to its content, and banner to content > --cg between cards and inside a group; --cp inside a card. */
+body:not([data-sec=home]) main{
+ h2.sec{margin:var(--sec) 0 var(--hg)}
+ h2.sec:has(+.sec-sub){margin-bottom:12px}
+ .sec-sub{margin:0 0 var(--hg)}
+ .opn{align-items:center;margin:var(--sec) 0 var(--hg)}
+ .opn .sec{margin:0 0 8px}.opn .sec-sub{margin:0}
+ .phead+:is(.opn,h2.sec,.buy-strip,.bks,.kls,.kl-g,.segs,.slist,.about-body,.sh-ab,.results,.snw,.bkp,.me-top,.series,.soon){margin-top:var(--hg)}
+ .grid,.lcs,.stores,.dist,.bks,.kls,.segs,.snw,.bkp,.bkp-t,.me-top,.me-se,.sh-nb{gap:var(--cg)}
+ .slist{gap:clamp(16px,calc(1.6*var(--vw)),22px)}
+ .series.srs{gap:calc(var(--cg) + 14px) var(--cg);margin-bottom:0}
+ .bnd{margin-top:var(--hg);padding:var(--sec) 0}.bnd .opn{margin-top:0}
+ .bks,.bks.three,.stores,.dist,.segs{margin-top:0}
+ .buy-strip{margin-bottom:var(--hg)}
+ .cta-band{margin:var(--hg) 0 0;padding:var(--cp)}.cta-band+.cta-band{margin-top:var(--cg)}
+ .upd+.cta-band{margin-top:var(--sec)}
+ .results h3.grp{margin:var(--sec) 0 var(--hg)}.results section:first-child h3.grp{margin-top:0}.results section{margin:0}.results section:has(.qchips)+section h3.grp{margin-top:var(--hg)}
+ .sh-nb{margin:var(--hg) 0}.tabs{margin:0 0 var(--cg)}
+ .ab-h{margin-top:var(--sec)}.ab-h .sec{margin:0 0 var(--hg)}
+ .bkp .stores,.bkp .dist{gap:16px}
+}
+@media (min-width:1101px){body:is([data-sec=shiurim],[data-sec=me]) main .bnd .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:901px){
+ /* the lessons banner: number and word on one line, so every gap in the banner can breathe */
+ body:is([data-sec=shiurim],[data-sec=me])[data-sec] .phead.phead .stats{margin-top:18px;gap:6px 30px}
+ body:is([data-sec=shiurim],[data-sec=me]) .phead .stats>div{display:flex;align-items:baseline;gap:8px}body:is([data-sec=shiurim],[data-sec=me]) .phead .stats b{line-height:1.1}
+ body:is([data-sec=shiurim],[data-sec=me]) .phead.phead form{margin-top:22px}
+}
+@media (min-width:901px){body:is([data-sec=shiurim],[data-sec=me]) .phead .stats>div>:is(a,button){display:flex;align-items:baseline;gap:8px}body:is([data-sec=shiurim],[data-sec=me])[data-sec] .phead.phead .stats{flex-wrap:nowrap;white-space:nowrap;gap:clamp(14px,calc(1.7*var(--vw)),28px)}}
+body[data-sec=book][data-sec] main .phead.ban~.bkp{margin-top:var(--hg)}
+body:is([data-sec=shiurim],[data-sec=me]) main .series.srs{column-gap:clamp(16px,calc(1.7*var(--vw)),24px)}
+.dist .btn,.dist a{white-space:nowrap}
+@media (min-width:901px){body[data-sec=buy] main .dist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body[data-sec=buy] main .dist li{padding:20px 28px}body[data-sec=buy] main .dist li:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:600px){body:is([data-sec=shiurim],[data-sec=me])[data-sec] .phead.phead .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0;margin:20px 0 24px;font-size:clamp(16px,calc(4.6*var(--vw)),20px)}}
+@media (min-width:601px) and (max-width:900px){body[data-sec=buy] main .dist{grid-template-columns:minmax(0,1fr)}}
+/* reading lines of up to about 75 letters (the skill, digest 7) */
+body[data-sec=shiur] main .sh-ab :is(.lead,.muted){max-width:35em}body[data-sec=shiur] main .sh-ab .lead{margin-bottom:14px}
+@media (min-width:901px) and (max-width:1100px){body:is([data-sec=shiurim],[data-sec=me])[data-sec] .phead.phead .stats{gap:14px;font-size:17px}body:is([data-sec=shiurim],[data-sec=me]) .phead.phead .stats b{font-size:22px}body:is([data-sec=shiurim],[data-sec=me]) .phead .stats>div,body:is([data-sec=shiurim],[data-sec=me]) .phead .stats>div>button{gap:5px}}
+/* One level below the area title, about half of it (the skill, digest 11): names of lessons, series, subjects and parts. */
+:root{--t4:clamp(20px,calc(1.6*var(--vw)),29px)}
+body:not([data-sec=home]) main :is(.lcs h3,.sitem a.name,.seg h3,.serc h3,.tcard h3,.bks .bk1 h3,.me-se h3,.me-nt),body[data-sec=home] .z-last h3{font-size:var(--t4);line-height:1.3}
+body:not([data-sec=home]) main :is(.lcs h3,.sitem a.name,.seg h3){font-weight:600}
+body:is([data-sec=shiurim],[data-sec=me]) .phead .stats b,body:is([data-sec=shiurim],[data-sec=me]) .phead.phead .stats b{font-size:var(--t4)}
+/* a lesson is one quiet row everywhere: play, its name, one line of details, download */
+main ul.lcs.lcs{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,calc(1.2*var(--vw)),16px)}
+main ul.lcs>li.lc.lc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(14px,calc(1.6*var(--vw)),22px);row-gap:4px;align-items:center;min-width:0;padding:clamp(16px,calc(1.5*var(--vw)),20px) clamp(16px,calc(2*var(--vw)),28px)}
+main ul.lcs .ls{display:contents}main ul.lcs .ls .wv{display:none}
+main ul.lcs .ear{grid-area:1/1/3/2;position:relative;z-index:1}main ul.lcs h3{grid-area:1/2;align-self:end}main ul.lcs .ls>div{grid-area:2/2;align-self:start;display:flex;flex-wrap:wrap;gap:0 20px}
+main ul.lcs .ls span{margin:0;font-size:var(--f5)}main ul.lcs .icon-btn{grid-area:1/3/3/4}
+/* the personal area: every area starts on the same line as the rest of the site */
+body[data-sec=me] main .me-md{margin-top:var(--cg)}
+body[data-sec=me] main .me-ac{margin-top:0;justify-items:start;text-align:start}body[data-sec=me] main .me-ac h2.sec{margin:var(--sec) 0 var(--hg)}
+body[data-sec=me] main .me-ac summary{margin-inline:0}body[data-sec=me] main .me-ac form{justify-items:start;margin-inline:0}
+body[data-sec=me] main .me-mr{margin-top:var(--cg)}
+/* every list of lessons is the same row: "added lately", "already heard", a series, search results */
+body:not([data-sec=home]) main .slist.slist{gap:clamp(12px,calc(1.2*var(--vw)),16px)}
+main .slist .sitem.sitem{column-gap:clamp(14px,calc(1.6*var(--vw)),22px);padding:clamp(16px,calc(1.5*var(--vw)),20px) clamp(16px,calc(2*var(--vw)),28px);border-radius:var(--r)}
+main .slist .sitem .icon-btn.solid{width:64px;height:64px}main .slist .sitem .icon-btn.solid svg{width:26px;height:26px}
+main .slist .sitem .dur{margin-top:4px;font-size:var(--f5);font-weight:500}
+main .phead .actions{margin-top:20px}main .phead .actions .btn svg{flex:none;width:22px;height:22px}main .phead .actions .btn{text-wrap:balance}
+/* phone: play and the name on the first line, then the details across the row, download at their end */
+@media (max-width:720px){
+ main ul.lcs>li.lc.lc{row-gap:12px}
+ main ul.lcs .ear{grid-area:1/1;width:56px;height:56px}main ul.lcs h3{grid-area:1/2/2/4;align-self:center}
+ main ul.lcs .ls>div{grid-area:2/1/3/3;align-self:center;gap:0 16px}main ul.lcs .icon-btn{grid-area:2/3;width:48px;height:48px}
+ main .slist:not(.num) .sitem.sitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;row-gap:0;align-items:center}
+ main .slist:not(.num) .sitem .t{display:contents}main .slist .sitem .icon-btn.solid{width:56px;height:56px}
+ main .slist:not(.num) .sitem .icon-btn.solid{grid-area:1/1}main .slist:not(.num) .sitem .name{grid-area:1/2/2/4}
+ main .slist:not(.num) .sitem .d{grid-area:2/1/3/4;margin-top:12px}main .slist:not(.num) .sitem .dur{grid-area:3/1/4/3;margin-top:12px}
+ main .slist .sitem>.icon-btn:not(.solid){width:48px;height:48px}main .slist:not(.num) .sitem>.icon-btn:not(.solid){grid-area:3/3;margin-top:12px}
+}
+/* details of a lesson are one level below its name, on the home cards and in the "go on" card too */
+body[data-sec=home] main .z-last .ls span{font-size:var(--f5)}
+@media (max-width:720px){.me-now .serc-b>span{font-size:var(--f5)}.me-now.me-now .ear{width:56px;height:56px}}
+@media (max-width:360px){.top-in.top-in{gap:0}.top .top-in .lgo{font-size:18px}.top .top-in .top-ic{width:44px}}
+/* home cards on the phone and the tablet: play, wave and download on one line, the details under them across the card */
+@media (max-width:1100px){body[data-sec=home] main .z-last .ls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 16px;margin-top:16px}
+ body[data-sec=home] main .z-last .ls>div{display:contents}body[data-sec=home] main .z-last .ls .wv{grid-area:1/2;width:100%}
+ body[data-sec=home] main .z-last .ls .icon-btn{grid-area:1/3}body[data-sec=home] main .z-last .ls .ear{grid-area:1/1;width:56px;height:56px}
+ body[data-sec=home] main .z-last .ls span{grid-area:2/1/3/4;margin:0}}
+@media (max-width:360px){main ul.lcs>li.lc.lc{padding-inline:14px;column-gap:10px}main ul.lcs .ls span{font-size:16px;letter-spacing:-.01em}main ul.lcs .icon-btn{width:44px;height:44px}}
+/* download: the round button with its word. Beside it in the wide rows; under it on the phone and in the narrow home cards */
+main .icon-btn.dl.dl.dl{display:flex;align-items:center;justify-content:center;gap:10px;width:auto;height:auto;border:0;border-radius:var(--rb);background:none;color:var(--ink);text-decoration:none}
+main .icon-btn.dl.dl svg{flex:none;box-sizing:border-box;width:54px;height:54px;padding:15px;border:1.5px solid #1F437755;border-radius:50%;background:var(--card);transition:background .2s,border-color .2s,stroke .2s}
+main .icon-btn.dl b{font:600 var(--f5)/1.1 var(--sans);white-space:nowrap}
+@media (hover:hover){main .icon-btn.dl.dl:hover svg{background:var(--blue);border-color:var(--blue);stroke:#fff}}
+body[data-sec=home] main .icon-btn.dl.dl.dl{flex-direction:column;gap:4px}
+@media (max-width:720px){main .icon-btn.dl.dl svg{width:48px;height:48px;padding:12px}main .icon-btn.dl b{font-size:16px}
+ main ul.lcs .icon-btn.dl.dl.dl,main .slist:not(.num) .icon-btn.dl.dl.dl{flex-direction:column;gap:4px}
+ body[data-sec=home] main .icon-btn.dl.dl.dl{flex-direction:row;gap:8px}}
+/* the series page has a narrow list: the word goes under the button there, so names keep to one line */
+@media (min-width:721px){main .slist.num .icon-btn.dl.dl.dl{flex-direction:column;gap:4px}}
+main :is(.sitem a.name,.lcs h3,.z-last h3){text-wrap:pretty}
+@media (min-width:721px) and (max-width:1100px){.me-top .me-now .serc-b>span{flex:1 0 60%}}
+.me-now .serc-b>span>b{white-space:nowrap}
+@media (min-width:901px) and (max-width:1100px){main .phead .rtabs button{padding-inline:12px}}
+
+/* the lessons phone line, between the newest lessons and the topics */
+main .buy-strip.tel-line{margin-top:clamp(28px,calc(3*var(--vw)),48px)}
+/* a link has a line or a color change, never both. With a line (the menu's current page, the path, links inside a text): nothing changes under the mouse.
+   Without one (the approbations, the mail address, the footer): the words turn a slightly lighter blue */
+:is(.hn-n,.sc-mail) a,.foot :is(.foot-nav,.foot-c,.foot-law) a{transition:color .2s}
+@media (hover:hover){:is(.hn-n,.sc-mail) a:hover{color:var(--blue)}.foot :is(.foot-nav,.foot-c,.foot-law) a:hover{color:#A9C8EA}}
+:is(.hn-n,.sc-mail) a:active{color:var(--blue)}.foot :is(.foot-nav,.foot-c,.foot-law) a:active{color:#A9C8EA}
+
+/* the number of a lesson in its series: the size of the lesson's name, not of an area title */
+main .slist.num .no{min-width:1.4em;font-size:var(--t4);line-height:1.3}
+/* seven series: the last and largest closes the second row */
+@media (min-width:601px){body:is([data-sec=shiurim],[data-sec=me]) main .series.srs>.serc:last-child:nth-child(4n+3){grid-column:span 2}}
+/* phone (the skill, digest 8: cards go two in a row, the same idea, shorter): series and subjects of the lessons page.
+   What a subject is about is on its own page */
+@media (max-width:600px){
+ body:is([data-sec=shiurim],[data-sec=me]) main .series.srs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:26px 14px}
+ body:is([data-sec=shiurim],[data-sec=me]) main .serc{gap:14px;padding:16px 14px;border-radius:16px}
+ body:is([data-sec=shiurim],[data-sec=me]) main .serc-t{flex-direction:column;gap:8px}body:is([data-sec=shiurim],[data-sec=me]) main .serc-i{width:34px;height:34px}
+ body:is([data-sec=shiurim],[data-sec=me]) main .serc h3{font-size:20px;line-height:1.15}body:is([data-sec=shiurim],[data-sec=me]) main .serc h3 small{font-size:16px}
+ body:is([data-sec=shiurim],[data-sec=me]) main .serc .wv{display:none}body:is([data-sec=shiurim],[data-sec=me]) main .serc-b{margin-top:auto;gap:10px;font-size:16px;line-height:1.25}
+ body:is([data-sec=shiurim],[data-sec=me]) main .serc-b b{font-size:16px;white-space:nowrap}body:is([data-sec=shiurim],[data-sec=me]) main .serc .ear{width:44px;height:44px;min-width:0;min-height:0}body:is([data-sec=shiurim],[data-sec=me]) main .serc .ear svg{width:20px;height:20px}
+ /* play stands beside the sign, so the hours have the whole width */
+ body:is([data-sec=shiurim],[data-sec=me]) main .serc .ear{position:absolute;top:14px;inset-inline-end:14px}
+ body:is([data-sec=shiurim],[data-sec=me]) main .series.srs>.serc:last-child:nth-child(odd){grid-column:1/-1}
+ body:is([data-sec=shiurim],[data-sec=me]) main .bnd .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ body:is([data-sec=shiurim],[data-sec=me]) main .tcard{min-height:0;border-radius:16px}body:is([data-sec=shiurim],[data-sec=me]) main .tcard .tt{flex-direction:column;align-items:flex-start;gap:8px;min-height:0;padding:14px 14px 8px}
+ body:is([data-sec=shiurim],[data-sec=me]) main .tcard .tt h3{font-size:20px;line-height:1.15}body:is([data-sec=shiurim],[data-sec=me]) main .tcard .th-ic{width:32px;height:32px}
+ body:is([data-sec=shiurim],[data-sec=me]) main .tcard .ex,body:is([data-sec=shiurim],[data-sec=me]) main .tcard .dot{display:none}
+ body:is([data-sec=shiurim],[data-sec=me]) main .tcard .tb{padding:20px 14px 14px}body:is([data-sec=shiurim],[data-sec=me]) main .tcard .meta{flex-direction:column;align-items:flex-start;gap:0;font-size:16px;line-height:1.35}
+ body:is([data-sec=shiurim],[data-sec=me]) main .bnd .grid>.tcard:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+/* the kabbalah lessons, for registered listeners (acct/view/kab-view.js) */
+.lk-i{width:24px;height:24px;fill:none!important;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+main .lk-off.lk-off.lk-off.lk-off{display:none}
+main .icon-btn.solid.lk svg.lk-i{fill:none!important;stroke:#fff!important}
+.kb-from{margin:10px 0 0;font-size:var(--f4)}
+.kb-st{list-style:none;display:flex;gap:clamp(14px,calc(2.4*var(--vw)),40px);margin:var(--hg) 0 var(--cg);padding:0}
+.kb-st li{display:flex;align-items:center;gap:12px;font-size:var(--f4);line-height:1.25}.kb-st li[aria-current]{font-weight:700}
+.kb-st i{flex:none;display:grid;place-items:center;width:42px;height:42px;border:1.5px solid var(--blue);border-radius:50%;font:600 var(--f5)/1 var(--sans)}
+.kb-st [aria-current] i,.kb-st .ok i{background:var(--blue);color:#fff}.kb-st svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.kb-f,.kb-m,.kb-c,.kb-ok{max-width:640px}.kb-m,.kb-c,.kb-ok{padding:clamp(22px,calc(2.6*var(--vw)),36px)}.kb-f .me-f .zb{width:100%}
+.phead+.kb-m,.phead+.kb-ok{margin-top:var(--hg)}
+:is(.kb-m,.kb-c,.kb-ok) h2{margin:0 0 14px;font:700 var(--f3)/1.15 var(--head)}.kb-m p{margin:0 0 14px;font-size:var(--f4)}.kb-m .kb-e{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.kb-c label{display:flex;align-items:center;gap:16px;min-height:56px;font-size:var(--f4);font-weight:600;cursor:pointer}.kb-c input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--blue)}.kb-c .zb{margin-top:16px}
+.kb-go{display:flex;flex-wrap:wrap;gap:14px}
+@media (max-width:600px){.kb-st{gap:8px;justify-content:space-between}.kb-st li{flex:1;flex-direction:column;gap:8px;font-size:17px;text-align:center}.kb-c .zb,.kb-m .zb,.kb-go .zb{width:100%}}
+/* the notice screen: the commitment stands inside the card of the notice */
+html.kb-on{overflow:hidden}#kbG:focus{outline:none}
+#kbG .kb-c{max-width:none;margin-top:26px;padding:24px 0 0;border-top:1.5px solid var(--sky-l)}#kbG .kb-c .me-e:empty{display:none}#kbG .xgate-actions .zb{margin-top:0}
+/* the entrance to the kabbalah lessons: the box of the personal area, with the three steps in it */
+.kb-w ol{list-style:none;margin:0;padding:0;display:grid}.kb-w .kb-n{display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--blue);border-radius:50%;background:var(--paper);color:var(--ink);font:700 var(--f4)/1 var(--sans)}
+.kb-w li{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:18px;padding:18px 0;font-size:var(--f4);line-height:1.35}.kb-w li+li{border-top:1.5px solid var(--sky-l)}
+.kb-w li b{display:block;font-weight:700}.kb-w li small{font-size:var(--f5)}
+.kb-w :is([aria-current],.ok) .kb-n{background:var(--blue);color:#fff}.kb-w .kb-n svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.me-box .kb-m{display:grid;align-content:center;justify-items:start;max-width:none}.me-door>.card{margin-inline:auto;width:100%}
+.kb-bn{margin:0 0 var(--cg)}.kb-bn .bs-i .lk-i{width:34px;height:34px;color:var(--blue)}
+.note a{color:var(--blue-d);font-weight:600}
+.tx-no a{text-decoration:none;font-weight:700;color:var(--blue-d);transition:color .2s}.tx-no a:hover{color:var(--wood)}
+@media (max-width:760px){.kb-w ol{grid-template-columns:repeat(3,minmax(0,1fr))}.kb-w li{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:8px;padding:0 6px;font-size:var(--f5);line-height:1.25;text-align:center}.kb-w li+li{border-top:0;border-inline-start:1.5px solid var(--sky-l)}.kb-w li small{display:none}.kb-w .kb-n{width:42px;height:42px}.me-box .kb-m{justify-items:stretch}}
+.snv small.lk{display:grid;place-items:center}.snv small.lk .lk-i{width:18px;height:18px;color:inherit}
+.phead h1 .tf{display:block;white-space:nowrap}
+
+/* the personal area: its own two links, under the mail */
+.me-lk{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}.me-lk button{min-height:44px;padding:4px 18px;border:0;border-radius:var(--rb);background:#D3E5F6;color:var(--ink);font:600 var(--f4)/1.2 var(--sans);cursor:pointer;transition:background .2s}
+@media (hover:hover){.me-lk button:hover{background:#BCD7F0}}
+/* her ask: no line under the personal area in the menu, a light blue ground instead */
+.top .top-me.top-me{padding:0 12px;border-radius:var(--rb);background:none;transition:background .2s}.top .top-me.top-me[aria-current]{background:#EDF5FC}
+@media (max-width:1240px){.top .top-me.top-me{padding:0}}
+/* on a phone the bar sits in the card's own padding, so the cards keep the size they have on the lessons page */
+@media (max-width:600px){body[data-sec=me] main .me-srs .serc:has(.me-bar){gap:6.5px;padding-bottom:10px;min-height:154px}.me-srs .me-bar.me-bar{order:1;height:7px;margin:0}body[data-sec=me] main .tcard .tb{padding:14px 14px 8px}.tcard .me-bar.me-bar{height:7px;margin-top:5px}}
+@media (min-width:1101px) and (max-width:1340px){body[data-sec=me] main .me-srs .serc-b{gap:9px}body[data-sec=me] main .me-srs .serc{padding-inline:18px}.me-srs .me-nx{white-space:nowrap}}
+@media (max-width:350px){body[data-sec=me] main .me-srs .serc{padding-inline:8px}}

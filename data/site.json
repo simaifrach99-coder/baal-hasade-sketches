@@ -1,0 +1,11 @@
+{
+ "_help": "טקסטים בדף הבית. hero_eyebrow (שורה קטנה מעל השם), hero_title (הכותרת הראשית), hero_text (שורת ההסבר). announcement: הודעה בראש דף הבית – text, link (לא חובה: https://…, #/events, mailto: או tel:), active (true/false). שדה ריק = נוסח ברירת המחדל.",
+ "hero_eyebrow": "",
+ "hero_title": "",
+ "hero_text": "",
+ "announcement": {
+  "text": "",
+  "link": "",
+  "active": false
+ }
+}
