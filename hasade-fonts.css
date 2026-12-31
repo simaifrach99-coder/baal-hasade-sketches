@@ -1,5 +1,5 @@
-@font-face{font-family:'Bona Nova';font-style:normal;font-weight:700;font-display:swap;src:url(font/bona-nova-700.woff) format('woff')}
-@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:400;font-display:swap;src:url(font/plex-hebrew-400.woff) format('woff')}
-@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:500;font-display:swap;src:url(font/plex-hebrew-500.woff) format('woff')}
-@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:600;font-display:swap;src:url(font/hasade-hebrew-600.woff) format('woff')}
-@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:700;font-display:swap;src:url(font/plex-hebrew-700.woff) format('woff')}
+@font-face{font-family:'Bona Nova';font-style:normal;font-weight:700;font-display:swap;src:url(font/bona-nova-700.woff2) format('woff2'),url(font/bona-nova-700.woff) format('woff')}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:400;font-display:swap;src:url(font/plex-hebrew-400.woff2) format('woff2'),url(font/plex-hebrew-400.woff) format('woff')}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:500;font-display:swap;src:url(font/plex-hebrew-500.woff2) format('woff2'),url(font/plex-hebrew-500.woff) format('woff')}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:600;font-display:swap;src:url(font/hasade-hebrew-600.woff2) format('woff2'),url(font/hasade-hebrew-600.woff) format('woff')}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:700;font-display:swap;src:url(font/plex-hebrew-700.woff2) format('woff2'),url(font/plex-hebrew-700.woff) format('woff')}

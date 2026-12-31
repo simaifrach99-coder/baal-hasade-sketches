@@ -2,10 +2,12 @@
 // clip/view/search-view.js: one layer of the public site (see code/readme.md)
 function searchMeta(Q){
   var I=buildIdx(), res=Q.res;
-  var sh=I.sh.filter(function(o){ return allMatch([o.title,o.name,o.sum,o.src,o.th,o.segT,o.segS].join(" "),res); })
-    .map(function(o){return {s:o.s, sc:scoreFields(o,res,SW_SH)+(Q.phr?(Q.phr.test(o.title)?40:0)+(Q.phr.test(o.sum)?15:0)+(Q.phr.test(o.segT)?8:0)+(Q.phr.test(o.th)?10:0):0)}}).sort(function(a,b){return b.sc-a.sc});
+  // the order: what has the words as they were typed, then how well those fit, then the other spelling (lo)
+  var all=function(o){ return [o.title,o.name,o.sum,o.src,o.th,o.segT,o.segS].join(" "); }, best=function(a,b){return (b.ty-a.ty)||(b.sc-a.sc)||(b.lo-a.lo)};
+  var sh=I.sh.filter(function(o){ return allMatch(all(o),res); })
+    .map(function(o){return {s:o.s, ty:allMatch(all(o),Q.typed)?1:0, lo:scoreFields(o,res,SW_SH), sc:scoreFields(o,Q.typed,SW_SH)+(Q.phr?(Q.phr.test(o.title)?40:0)+(Q.phr.test(o.sum)?15:0)+(Q.phr.test(o.segT)?8:0)+(Q.phr.test(o.th)?10:0):0)}}).sort(best);
   var sg=I.sg.filter(function(o){ return allMatch(o.title+" "+o.th+" "+o.body,res); })
-    .map(function(o){return {g:o.g, sc:scoreFields(o,res,SW_SG)+(Q.phr?(Q.phr.test(o.title)?20:0)+(Q.phr.test(o.body)?8:0):0)}}).sort(function(a,b){return b.sc-a.sc});
+    .map(function(o){return {g:o.g, ty:allMatch(o.title+" "+o.th+" "+o.body,Q.typed)?1:0, lo:scoreFields(o,res,SW_SG), sc:scoreFields(o,Q.typed,SW_SG)+(Q.phr?(Q.phr.test(o.title)?20:0)+(Q.phr.test(o.body)?8:0):0)}}).sort(best);
   var th=I.th.filter(function(o){ return allMatch(norm(o.t.name),res); }).map(function(o){return o.t});
   return {sh:sh, sg:sg, th:th};
 }
@@ -49,8 +51,8 @@ function setSum(R,txN){
 function renderTx(groups,Q,R){
   var box=$("#txHits"); if(!box) return;
   var pc=function(id){ if(!Q.phr) return 0; var c=0; groups[id].forEach(function(l){ if(Q.phr.test(norm(l[1]))) c++; }); return c; };
-  var PC={}; Object.keys(groups).forEach(function(id){PC[id]=pc(id)});
-  var ids=Object.keys(groups).sort(function(a,b){return (PC[b]-PC[a])||(groups[b].length-groups[a].length)});
+  var PC={}, TY={}; Object.keys(groups).forEach(function(id){ PC[id]=pc(id); TY[id]=groups[id].some(function(l){return allMatch(norm(l[1]),Q.typed)})?1:0; });
+  var ids=Object.keys(groups).sort(function(a,b){return (TY[b]-TY[a])||(PC[b]-PC[a])||(groups[b].length-groups[a].length)});
   var total=ids.reduce(function(a,k){return a+groups[k].length},0);
   var tc=$("#txCount"); if(tc) tc.textContent=total;
   setSum(R,{hits:total,sh:ids.length});

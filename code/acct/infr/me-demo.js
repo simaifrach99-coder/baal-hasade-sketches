@@ -13,7 +13,7 @@ function mdGet(){ if(mdMem) return mdMem; try{ mdMem=JSON.parse(localStorage.get
 function mdPut(){ try{ localStorage.setItem(MD_KEY,JSON.stringify(mdMem)); }catch(e){} }
 meCall=function(path,body){ var d=mdGet();
   if(path==="/progress") Object.keys(body.items).forEach(function(k){ d.items[k]=body.items[k]; });
-  if(path==="/logout") d.on=false; if(path==="/login") d.on=true; if(path==="/reset"){ mdMem=d=mdSample(); d.on=true; }
+  if(path==="/logout"||path==="/logout-all") d.on=false; if(path==="/login") d.on=true; if(path==="/reset"){ mdMem=d=mdSample(); d.on=true; }
   // the kabbalah lessons: the mail and its link are only shown here, nothing is sent
   if(path==="/kab/look") return Promise.resolve({ok:true,status:200,email:"הדגמה"});
   if(path==="/kab/confirm"){ d.kab=true; d.on=true; }

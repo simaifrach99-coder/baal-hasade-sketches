@@ -11,12 +11,15 @@ function themeView(name){
   var h=phead("study")+'<div class="crumbs"><a href="#/">ראשי</a> / <a href="#/shiurim">שיעורים</a> / שיעורונים</div><h1 class="th-h">'+(TH_IC[name]?themeSign(name):'')+esc(name)+'</h1>'+
     '<p class="lead">'+(t&&t.desc? esc(t.desc)+' ' : '')+segs.length+' קטעים מתוך '+new Set(segs.map(function(g){return g.sid})).size+' שיעורים · '+mins(secs)+' בסך הכול.</p>'+
     '<div class="actions"><button class="btn" id="playAll">'+ICON_PLAY+' האזנה לשיעורון ברצף</button></div></div>';
-  h+='<ol class="segs">'+segs.map(function(g,i){return segCard(g,i+1)}).join("")+'</ol>';
+  // a long subject opens with its first 25 clips, as the search does; listening in a row still goes through all of them
+  var top=25, cards=function(a,b){ return segs.slice(a,b).map(function(g,i){return segCard(g,a+i+1)}).join(""); };
+  h+='<ol class="segs" id="thList">'+cards(0,top)+'</ol>'+(segs.length>top?'<button type="button" class="btn ghost more-btn" id="thMore">עוד '+(segs.length-top)+' קטעים</button>':'');
   if(!segs.length) h+='<div class="empty">אין עדיין קטעים בנושא זה.</div>';
   main.innerHTML=h;
   // listening in a row passes over the lessons that are shut
   var open=segs.filter(function(g){return !kabShut(byId[g.sid])}), queue=open.map(function(g){return {sid:g.sid,idx:g.idx}});
   bindPlay(queue);
+  var mb=$("#thMore"); if(mb) mb.onclick=function(){ var L=$("#thList"), y=window.pageYOffset; L.insertAdjacentHTML("beforeend",cards(top)); mb.remove(); bindPlay(queue); main.querySelectorAll("[data-play].lk").forEach(function(b){ b.classList.remove("lk"); }); kabMarks(); window.scrollTo({top:y,behavior:"instant"}); var n=L.children[top].querySelector("button,a"); if(n) n.focus({preventScroll:true}); };
   var pa=$("#playAll"); if(pa&&segs.length) pa.onclick=function(){ var g=open[0]||segs[0]; playSeg(g.sid,g.idx,queue); };
 }
 /* all the series, inside each one: a column beside the lessons, on a phone a row to slide */

@@ -13,6 +13,9 @@
  --shadow:0 0 0 1px #1F437712,0 2px 4px #1F43770A,0 22px 44px -24px #1F437747; --shadow-up:0 0 0 1px #1F43771F,0 4px 8px #1F43770D,0 34px 56px -26px #1F437766; --g:clamp(20px,calc(5*var(--vw)),72px); --bar:84px; --zw:clamp(1240px,calc(76*var(--vw)),1560px);
 }
 html{scroll-padding-top:90px;background:var(--bg)}
+/* the big paintings: a phone gets the lighter copy (-s). The same line, 700px, is in the sizes= of the pictures in index.html and home.js */
+:root{--im-ridge:url(art/w-ridge.webp);--im-sunset:url(art/w-sunset.webp)}
+@media (max-width:700px){:root{--im-ridge:url(art/w-ridge-s.webp);--im-sunset:url(art/w-sunset-s.webp)}}
 body{background:var(--bg) url(art/p-paper.webp);font-size:var(--f4);padding-bottom:0;overflow-x:clip}
 h1,.phead h1,h2.sec{font-family:var(--head)}
 :focus-visible{outline:3px solid var(--wood);outline-offset:3px}
@@ -184,7 +187,7 @@ h2.sec{margin:56px 0 20px}.sec-sub{margin-top:-8px}.ev+.ev,.evs li+li{margin-top
 
 /* ---- the head of the inner pages: sky, the home page's mountains, and one painted object ---- */
 .phead{position:relative;isolation:isolate;padding:clamp(20px,calc(2.4*var(--vw)),44px) 0 clamp(120px,calc(12*var(--vw)),220px);margin-bottom:clamp(8px,calc(1.6*var(--vw)),28px)}
-.phead::before{content:"";position:absolute;z-index:-2;inset:0 calc(50% - calc(50*var(--vw)));background:url(art/w-ridge.webp) 50% 100%/max(100%,900px) auto no-repeat,linear-gradient(var(--bg),var(--sky) 34%,var(--sky) 62%,#DCEAF600);-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+.phead::before{content:"";position:absolute;z-index:-2;inset:0 calc(50% - calc(50*var(--vw)));background:var(--im-ridge) 50% 100%/max(100%,900px) auto no-repeat,linear-gradient(var(--bg),var(--sky) 34%,var(--sky) 62%,#DCEAF600);-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
 /* with a painting: the whole painting stands at the end of the line, its own mountains are the background */
 /* with a painting: words and painting share one row, inside the same width as the page under them */
 .phead.has-art{--aw:min(calc(44*var(--vw)),680px);--ar:.5614;--tx:calc(var(--aw) + 40px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:28px;padding-inline:0 var(--tx);min-height:calc(var(--aw)*var(--ar) + 48px);margin-bottom:0}
@@ -218,7 +221,7 @@ h2.sec{margin:56px 0 20px}.sec-sub{margin-top:-8px}.ev+.ev,.evs li+li{margin-top
 }
 /* one book: the title in the sky, the mountains under it */
 [data-sec=book] .phead{padding-bottom:clamp(130px,calc(15*var(--vw)),290px)}
-[data-sec=book] .phead::before{background:url(art/w-ridge.webp) 50% clamp(130px,calc(10*var(--vw)),190px)/max(100%,900px) auto no-repeat,linear-gradient(var(--bg),var(--sky) 40%,#DCEAF600)}
+[data-sec=book] .phead::before{background:var(--im-ridge) 50% clamp(130px,calc(10*var(--vw)),190px)/max(100%,900px) auto no-repeat,linear-gradient(var(--bg),var(--sky) 40%,#DCEAF600)}
 [data-sec=book] .bkp{margin-top:calc(-1*clamp(70px,calc(8*var(--vw)),160px))}
 .card.bkp-c{background:linear-gradient(#FBF1DC,#F7DFA8)}
 .bk1 .cv{position:relative}.bk1 .cv .cover-img{position:absolute;inset:9% 0;margin:auto;height:82%}
@@ -236,7 +239,7 @@ h2.sec{margin:56px 0 20px}.sec-sub{margin-top:-8px}.ev+.ev,.evs li+li{margin-top
 .top{background:var(--sky-d)}.top.small .top-in{height:80px}.top.small{box-shadow:0 10px 24px -18px #1F437799}
 .top.find{background:var(--sky-d)}
 .phead::before,.phead.has-art::before{opacity:1;-webkit-mask:none;mask:none;background:linear-gradient(var(--sky-d),#D3E4F3 14%,#DDE9F1 28%,#E8EEEF 44%,#F1F2EE 60%,#F8F5ED 78%,#FCF7EC00)}
-[data-sec=book] .phead::before{background:url(art/w-ridge.webp) 50% calc(170px - calc(9*var(--vw)))/max(100%,900px) auto no-repeat,linear-gradient(var(--sky-d),#DDE9F1 40%,#DCEAF600);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
+[data-sec=book] .phead::before{background:var(--im-ridge) 50% calc(170px - calc(9*var(--vw)))/max(100%,900px) auto no-repeat,linear-gradient(var(--sky-d),#DDE9F1 40%,#DCEAF600);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
 body{overflow-x:clip}
 @media (max-width:1100px) and (min-width:901px){.lgo{font-size:31px}.nav a,.top-don{font-size:var(--f4)}}
 @media (max-width:900px){:root{--bar:88px}.lgo{font-size:28px}.top-don{font-size:var(--f4);min-height:50px}.top.small .top-in{height:76px}}
@@ -277,6 +280,11 @@ html{overflow-x:hidden}
 .kd .kl-s+.kl-s{padding-top:0}
 .kd-p{display:block;overflow:hidden;border-radius:16px;cursor:zoom-in}.kd-p img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 .kd-h{margin:0 0 20px;text-align:center;font-size:var(--f4)}
+/* the two small buttons at the top of an approbation, and its words, on the same parchment, above the page */
+.hs-b.hs-b{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px}.hs-b.hs-b.hs-b .zb{width:auto;min-width:170px;min-height:44px;margin:0;padding:6px 18px;font-size:19px;justify-content:center}
+.hs-t{width:min(100%,980px);margin:0 auto 28px;scroll-margin:100px 0 24px;outline:0;padding:clamp(28px,calc(4.6*var(--vw)),68px) clamp(22px,calc(6*var(--vw)),88px);background:url(art/klaf.webp) 50% 0/800px;border-radius:var(--r);box-shadow:inset 0 0 34px #A8752B38,var(--shadow);text-align:right;font-size:clamp(21px,calc(1.75*var(--vw)),26px);line-height:1.8}
+.hs-t p{max-width:34em;margin:0 auto .6em}.hs-t .hs-s{margin:1.2em auto 0;text-align:left}.hs-s b{display:block;font:700 var(--f3)/1.3 var(--head)}
+.hs-t h2{max-width:34em;margin:1.4em auto .5em;font:700 var(--f3)/1.3 var(--head);text-align:start}.hs-t .hs-m{font-weight:600}.hs-t sup{font-size:.68em;line-height:0;margin-inline-start:2px}.hs-t ol{max-width:34em;margin:0 auto;padding-inline-start:1.7em;font-size:.86em}.hs-t li{margin-bottom:.7em}.hs-t li p{margin:0 0 .3em}
 .hs-nav{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,calc(2*var(--vw)),32px);width:min(100%,980px);margin:clamp(40px,calc(5*var(--vw)),72px) auto 0}.hs-n{display:block;padding:22px 28px;color:var(--ink);text-decoration:none}.hs-n+.hs-n{text-align:end}.hs-n small{display:block;font-size:var(--f5)}.hs-n b{font:700 var(--f3)/1.2 var(--head)}
 [data-sec=haskamot] .phead,[data-sec=haskama] .phead{padding-bottom:clamp(40px,calc(4*var(--vw)),72px)}[data-sec=haskama] .phead .zb{margin-top:20px}.ab-h{margin-top:clamp(48px,calc(5*var(--vw)),80px)}.ab-h .sec{margin-bottom:36px}
 @media (max-width:560px){.hs-nav{grid-template-columns:1fr}.hs-n+.hs-n{text-align:start}}
@@ -447,3 +455,4 @@ body[data-sec=shiur] .sh-ab+.tabs{margin-top:var(--hg)}
 .snw-0{margin:0;padding:var(--cp);border-radius:var(--r);background:var(--card);font-size:var(--f4)}
 /* an address that leads nowhere */
 .miss{padding-bottom:clamp(28px,calc(3*var(--vw)),56px)}.miss .zb{margin-top:24px}
+#thMore{margin-top:24px}

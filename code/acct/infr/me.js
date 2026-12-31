@@ -17,11 +17,12 @@ function mePart(id){ var d=(byId[id]||{}).dur||0; return meHeard(id)?1:d?Math.mi
 function meResume(id){ var i=meIt(id); return i&&!i.h&&i.t>=20? i.t : 0; }
 /* u is the server's time, so a device whose clock is wrong does not lose to another. p: how many seconds were really listened to */
 function meSet(id,t,h,p){ if(!ME.email) return; ME.items[id]={t:Math.floor(t),h:h?1:0,p:Math.floor(p||0),u:Date.now()+meOff}; meDirty[id]=1; }
+/* answers when it is done, so signing out can wait for it */
 function meSend(keep){ clearTimeout(meTimer); meTimer=0;
-  var ids=Object.keys(meDirty).slice(0,200), o={}; if(!ME.email||!ids.length) return;
+  var ids=Object.keys(meDirty).slice(0,200), o={}; if(!ME.email||!ids.length) return Promise.resolve();
   ids.forEach(function(k){ o[k]=ME.items[k]; delete meDirty[k]; });
   var back=function(){ ids.forEach(function(k){ meDirty[k]=1; }); if(!meTimer) meTimer=setTimeout(meSend,30000); };
-  meCall("/progress",{items:o},keep).then(function(a){ if(a.ok) meItems(a.items); else if(a.status===401) meSigned({}); else back(); },back); }
+  return meCall("/progress",{items:o},keep).then(function(a){ if(a.ok) meItems(a.items); else if(a.status===401) meSigned({}); else back(); },back); }
 /* the button: heard / not heard */
 function meToggle(id){ var i=meIt(id), h=!(i&&i.h), d=(byId[id]||{}).dur||0, end=!h&&i&&d&&i.t>=Math.max(d*.95,d-60); meSet(id,i&&!end?i.t:0,h,i&&!end?i.p:0); meSend(); meDraw(); }
 /* a whole shiur is followed; a clip opened from a subject or a search is not, it says nothing about the shiur.

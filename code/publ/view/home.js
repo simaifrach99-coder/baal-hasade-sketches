@@ -48,7 +48,7 @@ function titleHtml(t){ var w=String(t).trim().split(/\s+/); return w.length>3? '
 function wayHtml(){ return SD.ready&&SD.site&&filled(SD.site.hero_text)? esc(SD.site.hero_text) : '<span>על דרך תורת רבנו האר"י הק\' זלה"ה</span> <span>ורבנו הבעש"ט הק\' זלה"ה</span>'; }
 function home(){
   var ht=heroTexts();
-  var h='<section class="hero"><div class="sc"><img class="sun" src="art/p-sun.webp" alt=""><div class="mist"></div><img class="pt" src="art/p-pillar.webp" alt="מבט מתוך בית מדרש עתיק, עם עמוד עץ מגולף וספר פתוח, אל השדה והבית של הבעל שם טוב" fetchpriority="high"><img class="pt pt2" src="art/p-pillar.webp" alt="">'+HZ_RIB+HZ_BIRDS+
+  var h='<section class="hero"><div class="sc"><img class="sun" src="art/p-sun.webp" alt=""><div class="mist"></div><img class="pt" src="art/p-pillar.webp" srcset="art/p-pillar-s.webp 1400w, art/p-pillar.webp 2400w" sizes="(max-width:700px) 350px, 2400px" alt="מבט מתוך בית מדרש עתיק, עם עמוד עץ מגולף וספר פתוח, אל השדה והבית של הבעל שם טוב" fetchpriority="high"><img class="pt pt2" src="art/p-pillar.webp" srcset="art/p-pillar-s.webp 1400w, art/p-pillar.webp 2400w" sizes="(max-width:700px) 350px, 2400px" alt="">'+HZ_RIB+HZ_BIRDS+
     '<img class="lf lm" src="art/p-leaf-m.webp" alt=""><img class="lf ll" src="art/p-leaf-l.webp" alt=""></div>'+HZ_SEAL+
     '<a class="cue" href="#week" id="cue"><span>שיעורי השבוע</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>'+
     '<div class="txt"><h1 id="heroEyebrow">'+titleHtml(ht.eyebrow)+'</h1><div><p class="rav" id="heroTitle">'+esc(ht.title)+'</p><p class="way" id="heroText">'+wayHtml()+'</p><div class="two"><a class="bb" href="#/shiurim">לשיעורים</a><a class="bb b" href="#/books">לספרים</a></div></div></div></section>';
@@ -57,7 +57,7 @@ function home(){
     way("#/shiurim","shiurim","שיעורים",cbg("c-lesson")+hzObj({src:"i-stand",alt:"",w:900,h:982,cls:"gd",origin:"70.3% 25.9%",extra:'<canvas class="leaf" aria-hidden="true"></canvas>'}),"k1","להאזנה לשיעורים")+
     way("#/books","books","ספרים",cbg("c-books")+'<img class="cb sh" src="art/c-books.webp" alt="" loading="lazy"><img class="cb sh rt" src="art/c-books.webp" alt="" loading="lazy">'+hzObj({src:"i-books",alt:"",w:900,h:508,cls:"gd ln",origin:"92.4% 89.4%",under:1}),"k2","להכיר את הספרים")+
     way("#/events","events","לוח שיעורים",hzObj({src:"c-event",alt:"",w:900,h:792,extra:'<b class="dusk"></b><i class="ev" style="left:74.500%;top:70%;width:26%"></i><i class="ev w1" style="left:66.500%;top:67.500%;width:9%"></i><i class="ev w2" style="left:53.400%;top:67.800%;width:9%"></i><i class="ev w3" style="left:47%;top:68.400%;width:9%"></i><i class="ev pa" style="left:85%;top:79%;width:30%"></i>'}),"k3","למועדי השיעורים")+'</div></nav>';
-  h+='<div class="z z-ridge"><img src="art/w-ridge.webp" alt="" width="1800" height="770" loading="lazy"><i class="ms"></i>'+HZ_BIRDS+'</div>';
+  h+='<div class="z z-ridge"><img src="art/w-ridge.webp" srcset="art/w-ridge-s.webp 1440w, art/w-ridge.webp 1800w" sizes="(max-width:700px) 350px, 1800px" alt="" width="1800" height="770" loading="lazy"><i class="ms"></i>'+HZ_BIRDS+'</div>';
   h+='<section class="z z-find"><div class="zw"><div class="card find"><h2>חיפוש ונושאים</h2>'+searchForm()+''+
     '<div class="zc" role="group" aria-label="נושאים מבוקשים">'+topThemes(8).map(function(t){return '<a href="#/theme/'+enc(t.name)+'">'+esc(t.name)+'</a>'}).join("")+'</div></div></div></section>';
   var L=latest(4);
